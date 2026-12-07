@@ -1,0 +1,75 @@
+import java.util.Scanner;
+
+public class TicTacToe {
+    static char[][] board = {
+            {' ', ' ', ' '},
+            {' ', ' ', ' '},
+            {' ', ' ', ' '}
+    };
+
+    static void printBoard() {
+        for (int i = 0; i < 3; i++) {
+            System.out.println(board[i][0] + "|" +
+                               board[i][1] + "|" +
+                               board[i][2]);
+
+            if (i < 2)
+                System.out.println("-+-+-");
+        }
+    }
+
+    static boolean checkWinner(char p) {
+        for (int i = 0; i < 3; i++) {
+            if ((board[i][0] == p &&
+                 board[i][1] == p &&
+                 board[i][2] == p) ||
+
+                (board[0][i] == p &&
+                 board[1][i] == p &&
+                 board[2][i] == p))
+                return true;
+        }
+
+        return (board[0][0] == p &&
+                board[1][1] == p &&
+                board[2][2] == p) ||
+
+               (board[0][2] == p &&
+                board[1][1] == p &&
+                board[2][0] == p);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        char player = 'X';
+
+        for (int move = 0; move < 9; move++) {
+            printBoard();
+
+            System.out.print("Player " + player +
+                    " Enter Row and Column: ");
+
+            int r = sc.nextInt();
+            int c = sc.nextInt();
+
+            if (board[r][c] == ' ') {
+                board[r][c] = player;
+
+                if (checkWinner(player)) {
+                    printBoard();
+                    System.out.println(
+                        "Player " + player + " Wins!");
+                    return;
+                }
+
+                player = (player == 'X') ? 'O' : 'X';
+            } else {
+                System.out.println("Invalid Move!");
+                move--;
+            }
+        }
+
+        printBoard();
+        System.out.println("Game Draw!");
+    }
+}
